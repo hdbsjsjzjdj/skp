@@ -15,9 +15,9 @@ def generate_data(n=200, seed=42):
                        'attendance': attendance,
                        'homework': homework,
                        'passed': passed})
-    dup = df.sample(6, random_state=seed + 1)
+    dup = df.sample(6, random_state=1)   # дубликаты
     df = pd.concat([df, dup], ignore_index=True)
-    for col in ['age', 'attendance', 'homework']:
+    for col in ['age', 'attendance', 'homework']:  # пропуски: только в трёх признаках, не в passed
         idx = rng.choice(len(df), 4, replace=False)
         df.loc[idx, col] = np.nan
     return df
