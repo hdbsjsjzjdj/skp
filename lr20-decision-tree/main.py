@@ -43,3 +43,18 @@ for depth in [1, 3, 6]:
     m.fit(X_sub, y_sub)
     print(f'Глубина {depth}: train={m.score(X_sub, y_sub):.3f}, '
           f'validation={m.score(X_val, y_val):.3f}')
+
+# Задание 2. Разбор первой ошибки
+pred = model.predict(X_test)
+y_true = y_test.to_numpy()
+
+found = False
+for i, (p, t) in enumerate(zip(pred, y_true)):
+    if p != t:
+        print('Первое неверное предсказание, позиция', i)
+        print('Признаки:', X_test.iloc[i].to_dict())
+        print('Правильный класс:', t, '| Прогноз:', p)
+        found = True
+        break
+if not found:
+    print('Ошибок на тесте нет.')
