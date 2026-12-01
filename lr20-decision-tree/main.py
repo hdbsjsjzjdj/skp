@@ -33,3 +33,13 @@ cm = confusion_matrix(y_test, pred, labels=[0, 1])
 print('Матрица ошибок:\n', cm)
 new_robot = pd.DataFrame([[20, 50, 1]], columns=X.columns)
 print('Новый робот:', model.predict(new_robot)[0])
+
+# Задание 1. Эксперимент с глубиной
+X_sub, X_val, y_sub, y_val = train_test_split(
+    X_train, y_train, test_size=0.25, stratify=y_train, random_state=42)
+
+for depth in [1, 3, 6]:
+    m = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    m.fit(X_sub, y_sub)
+    print(f'Глубина {depth}: train={m.score(X_sub, y_sub):.3f}, '
+          f'validation={m.score(X_val, y_val):.3f}')
