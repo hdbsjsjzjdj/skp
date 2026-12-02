@@ -20,6 +20,7 @@ print('Размеры:', len(X_train), len(X_val), len(X_test))
 # Шаг 2. Сравните кандидатов
 models = {
     'tree': DecisionTreeClassifier(max_depth=3, random_state=42),
+    'forest_10': RandomForestClassifier(n_estimators=10, max_depth=2, random_state=42),
     'forest_20': RandomForestClassifier(n_estimators=20,
         max_depth=3, random_state=42),
     'forest_80': RandomForestClassifier(n_estimators=80,
@@ -44,3 +45,23 @@ plt.xlabel('Importance')
 plt.tight_layout()
 plt.savefig('importance.png', dpi=140)
 plt.close()
+
+# Задание 2. Переобучение
+for depth in (2, None):
+    m = RandomForestClassifier(n_estimators=50, max_depth=depth, random_state=42)
+    m.fit(X_train, y_train)
+    tr = accuracy_score(y_train, m.predict(X_train))
+    va = accuracy_score(y_val, m.predict(X_val))
+    print('depth', depth, 'train', round(tr, 3), 'val', round(va, 3), 'diff', round(tr - va, 3))
+    
+    # Задание 3. Важность признаков
+least_important = 'temperature'  # из вывода Шага 3: 0.228570 — минимум
+X_train3 = X_train.drop(columns=[least_important])
+X_val3 = X_val.drop(columns=[least_important])
+
+forest3 = RandomForestClassifier(n_estimators=80, max_depth=6, random_state=42)
+forest3.fit(X_train3, y_train)
+val3 = accuracy_score(y_val, forest3.predict(X_val3))
+
+print('forest_80 val (исходный):', round(scores['forest_80'], 3))
+print('forest_80 val (без temperature):', round(val3, 3))
