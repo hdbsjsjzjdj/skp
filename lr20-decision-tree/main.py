@@ -58,3 +58,10 @@ for i, (p, t) in enumerate(zip(pred, y_true)):
         break
 if not found:
     print('Ошибок на тесте нет.')
+
+# Задание 3. Новые роботы
+new_robots = pd.DataFrame([[90, 40, 0], [15, 85, 8]], columns=X.columns)
+for row, p in zip(new_robots.values, model.predict(new_robots)):
+    print(f'Робот {list(row)} -> прогноз {p}')
+border = pd.DataFrame([[29, 50, 0]], columns=X.columns)
+print('Пограничный робот:', model.predict(border)[0])
