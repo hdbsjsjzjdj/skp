@@ -50,3 +50,51 @@ if len(wrong):
     plt.axis('off')
     plt.savefig('mistake.png', dpi=150)
     plt.close()
+
+# Задание 1. Другой пиксельный пример
+img8 = digits.images[8]
+label8 = digits.target[8]
+print('Задание 1: форма', img8.shape, 'метка записи:', label8)
+
+blur8 = img8.copy()
+for row in range(1,7):
+    for col in range(1,7):
+        blur8[row,col] = img8[row-1:row+2, col-1:col+2].mean()
+
+fig, axes = plt.subplots(1,2)
+for ax, a, title in zip(axes, [img8, blur8], ['Original (8)', 'Blur (8)']):
+    ax.imshow(a, cmap='gray', vmin=0, vmax=16)
+    ax.set_title(title)
+    ax.axis('off')
+fig.savefig('pixels_8.png', dpi=150)
+plt.close(fig)
+
+# Задание 2. Проверка на изменённой картинке
+true_label = digits.target[0]
+pred_img = model.predict((img/16).reshape(1,-1))[0]
+pred_blur = model.predict((blur/16).reshape(1,-1))[0]
+print('Задание 2: правильный класс', true_label)
+print('Прогноз по исходной картинке:', pred_img)
+print('Прогноз по сглаженной картинке:', pred_blur)
+
+# Мини-челлендж: модель на размытых тестовых данных
+X_test_blur = X_test.reshape(-1,8,8)
+b = X_test_blur.copy()
+for row in range(1,7):
+    for col in range(1,7):
+        b[:,row,col] = X_test_blur[:, row-1:row+2, col-1:col+2].mean(axis=(1,2))
+pred_b = model.predict(b.reshape(len(b),-1))
+print('Точность на обычных тестовых:', round(accuracy_score(y_test, pred), 3))
+print('Точность на сглаженных тестовых:', round(accuracy_score(y_test, pred_b), 3))
+
+# Задание 3. Галерея ошибок
+fig, axes = plt.subplots(2,2)
+axes = axes.ravel()
+for ax in axes:
+    ax.axis('off')
+for ax, i in zip(axes, wrong[:4]):
+    ax.imshow(X_test[i].reshape(8,8), cmap='gray', vmin=0, vmax=16)
+    ax.set_title(f'True {y_test[i]}, pred {pred[i]}')
+fig.savefig('errors.png', dpi=150)
+plt.close(fig)
+print('Задание 3: ошибок на тесте:', len(wrong), '| первые индексы:', wrong[:4])
