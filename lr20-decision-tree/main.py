@@ -45,7 +45,10 @@ for depth in [1, 3, 6]:
           f'validation={m.score(X_val, y_val):.3f}')
 
 # Задание 2. Разбор первой ошибки
-pred = model.predict(X_test)
+pred = model.predict(X_test) 
+
+
+
 y_true = y_test.to_numpy()
 
 found = False
